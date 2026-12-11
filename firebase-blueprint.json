@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Searchable public profile directory entry for websms users without private PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "searchName": {
+          "type": "string",
+          "description": "Lowercase normalized name for search.",
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "description": "User handle or username.",
+          "maxLength": 40
+        },
+        "searchHandle": {
+          "type": "string",
+          "description": "Lowercase normalized handle for search.",
+          "maxLength": 40
+        },
+        "headline": {
+          "type": "string",
+          "description": "Short role or tagline.",
+          "maxLength": 80
+        },
+        "bio": {
+          "type": "string",
+          "description": "Brief user bio.",
+          "maxLength": 180
+        },
+        "location": {
+          "type": "string",
+          "description": "City or region.",
+          "maxLength": 60
+        },
+        "website": {
+          "type": "string",
+          "description": "Website or social link.",
+          "maxLength": 80
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Compact profile photo data URL or HTTPS avatar URL.",
+          "maxLength": 160000
+        },
+        "accentColor": {
+          "type": "string",
+          "description": "Hex accent color for the user's card.",
+          "maxLength": 20
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether the profile appears in directory search."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "searchName",
+        "handle",
+        "searchHandle",
+        "headline",
+        "bio",
+        "location",
+        "website",
+        "avatarUrl",
+        "accentColor",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only private user contact metadata such as email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct 1-on-1 SMS conversation metadata between two participants.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantA": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantB": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participants": {
+          "type": "array",
+          "description": "Fixed 2-element list of participant UIDs."
+        },
+        "participantAName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "participantBName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "participantAAvatar": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "participantBAvatar": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lastSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "participantA",
+        "participantB",
+        "participants",
+        "participantAName",
+        "participantBName",
+        "participantAAvatar",
+        "participantBAvatar",
+        "lastMessageText",
+        "lastSenderId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SmsMessage": {
+      "title": "SmsMessage",
+      "description": "Individual SMS message or call invite inside a conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["sms", "call_invite"]
+        },
+        "roomId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "senderName", "text", "messageType", "roomId", "createdAt"]
+    },
+    "CallInvite": {
+      "title": "CallInvite",
+      "description": "Real-time incoming video call invite between two users.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "callerAvatar": {
+          "type": "string",
+          "maxLength": 160000
+        },
+        "calleeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "calleeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "accepted", "declined", "ended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "callerId",
+        "callerName",
+        "callerAvatar",
+        "calleeId",
+        "calleeName",
+        "roomId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Searchable public directory profiles for websms users."
+    },
+    "/usersPrivate/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Private PII isolated from public search directory."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "1-on-1 SMS conversation thread metadata."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SmsMessage" },
+      "description": "SMS messages belonging to a conversation."
+    },
+    "/callInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/CallInvite" },
+      "description": "Real-time video call ring invites between users."
+    }
+  }
+}

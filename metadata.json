@@ -1,0 +1,6 @@
+{
+  "name": "Pehchaan — Personal Profile Studio",
+  "description": "Upload your profile photo, enter your name and bio, customize your digital identity card, save profiles locally, and export crisp PNG cards.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
